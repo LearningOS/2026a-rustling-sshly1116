@@ -2,7 +2,7 @@
 	single linked list merge
 	This problem requires you to merge two ordered singly linked lists into one ordered singly linked list
 */
-// I AM NOT DONE
+// I AM DONE
 
 use std::fmt::{self, Display, Formatter};
 use std::ptr::NonNull;
@@ -69,14 +69,37 @@ impl<T> LinkedList<T> {
             },
         }
     }
-	pub fn merge(list_a:LinkedList<T>,list_b:LinkedList<T>) -> Self
+	pub fn merge(mut list_a: LinkedList<T>, mut list_b: LinkedList<T>) -> Self
+	where
+		T: PartialOrd + Clone,
 	{
-		//TODO
-		Self {
-            length: 0,
-            start: None,
-            end: None,
-        }
+		let mut merged = LinkedList::new();
+		let (mut i, mut j) = (0i32, 0i32);
+		loop {
+			let a = list_a.get(i).cloned();
+			let b = list_b.get(j).cloned();
+			match (a, b) {
+				(Some(va), Some(vb)) => {
+					if va <= vb {
+						merged.add(va);
+						i += 1;
+					} else {
+						merged.add(vb);
+						j += 1;
+					}
+				}
+				(Some(va), None) => {
+					merged.add(va);
+					i += 1;
+				}
+				(None, Some(vb)) => {
+					merged.add(vb);
+					j += 1;
+				}
+				(None, None) => break,
+			}
+		}
+		merged
 	}
 }
 
